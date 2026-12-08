@@ -6,21 +6,24 @@ Application web gratuite (PWA) pour suivre la mémorisation et la révision du C
 
 ## Contenu du dépôt
 - `www/` : l'application, à publier telle quelle sur Cloudflare Pages (avec `_worker.js` et `_routes.json`, qui font fonctionner le téléchargement audio).
-- `firestore.rules` : règles de la base Firebase, à copier dans l'onglet Rules. Elles incluent la gestion de l'administrateur : la page `www/admin.html` (connexion Google ; le premier compte connecté devient propriétaire et peut créer, lister et supprimer les familles, avec liens et QR). **Important : le premier compte Google qui se connecte à `admin.html` devient propriétaire du projet. Connectez-vous donc vous-même tout de suite après avoir publié les règles, avant de partager l'adresse du site.** Ouvrez `https://VOTRE-SITE.pages.dev/admin.html` et ajoutez votre domaine `pages.dev` dans Firebase > Authentication > Domaines autorisés. Vous pouvez aussi créer les familles à la main dans la console.
+- `firestore.rules` : règles de la base Firebase, à copier dans l'onglet *Rules*. Elles donnent à l'application ses droits habituels et au propriétaire (page `www/admin.html`) la gestion des familles.
 - `LICENSE` : licence PolyForm Noncommercial 1.0.0 (usage non commercial : personnel, familial, associatif, caritatif).
 
 ## Ce qu'il faut
 Un compte Google (pour Firebase et Cloudflare), un ordinateur ou un téléphone, et environ 20 à 30 minutes. **Chaque famille ou hébergeur crée son propre Firebase et son propre Cloudflare** : aucune donnée n'est partagée avec l'auteur.
 
 ## Installation en bref
-1. Télécharger le dernier zip dans l'onglet **Releases** (ou le dépôt via *Code > Download ZIP*), puis le décompresser.
+1. Télécharger le dernier zip dans l'onglet **Releases**, puis le décompresser.
 2. Créer un projet **Firebase**, activer **Firestore** (mode production), copier le contenu de `firestore.rules` dans l'onglet *Rules*, puis *Publish*.
 3. Dans les paramètres du projet, enregistrer une application Web et noter le **Project ID** et la **Web API Key**.
-4. Dans Firestore, créer la collection `families` et un document dont l'identifiant est **le code de votre famille** (long et aléatoire, au moins 12 caractères : lettres, chiffres, `-` ou `_`) avec le champ `state` (boolean) = `true`.
+4. Dans Firebase > **Authentication**, activer le fournisseur **Google**.
 5. Créer un compte **Cloudflare**, puis *Workers & Pages > Create > Pages > Upload assets*, nommer le projet, glisser le **dossier `www`** lui-même (pas un zip) et cliquer *Deploy*. Ne pas le lier à GitHub.
-6. Ouvrir `https://VOTRE-SITE.pages.dev/#pid=PROJECT_ID&key=API_KEY&code=CODE_FAMILLE` puis installer l'application sur l'écran d'accueil.
+6. Dans Firebase > Authentication > *Settings* > **Domaines autorisés**, ajouter votre adresse `VOTRE-SITE.pages.dev`.
+7. Ouvrir `https://VOTRE-SITE.pages.dev/admin.html#pid=PROJECT_ID&key=API_KEY` et se connecter avec Google.
+   **Important : le premier compte Google qui se connecte à `admin.html` devient propriétaire du projet. Faites-le vous-même tout de suite, avant de partager l'adresse du site.**
+8. Dans la page admin, **créer une famille** : le code secret est généré automatiquement. Envoyer aux parents le lien ou le QR code affiché ; ils l'ouvrent puis installent l'application sur l'écran d'accueil.
 
-Les identifiants Firebase ne sont jamais dans le code : chaque utilisateur les saisit (ou les passe dans le lien ci-dessus) et ils restent dans son navigateur.
+Les identifiants Firebase ne sont jamais dans le code : ils sont dans le lien de la famille et restent dans le navigateur de chaque utilisateur. Le code famille est la clé d'accès : ne le partagez qu'avec la famille concernée.
 
 ## Mise à jour
 Télécharger la nouvelle version, puis dans Cloudflare : projet > *Deployments > Create deployment*, déposer de nouveau le dossier `www`.
@@ -39,7 +42,7 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 ## Remarques
 - Les données de chaque famille sont dans le projet Firebase de son hébergeur, qui peut les consulter dans la console.
 - Sécurité : l'accès repose sur le code famille secret ; gardez-le long, aléatoire et privé.
-- L'application ne contient pas le texte du Coran (seulement noms des sourates, nombre de versets, découpage en huitièmes et hizb). Audio et pages du mushaf viennent de services externes soumis à leurs conditions.
+- Les pages du mushaf s'affichent dans l'application (bouton 📖), mais elles ne sont pas stockées dans ce dépôt : elles sont chargées à l'ouverture depuis `cdn.quran.ws` (tracé du Complexe du Roi Fahd, CC BY 4.0), avec repli sur `raw.githubusercontent.com`, puis gardées en cache sur l'appareil (60 dernières pages, ou le mushaf complet si `canDownload`). Les récitations viennent aussi de services externes. Les deux sont soumis aux conditions de leurs fournisseurs.
 - Polices Amiri et Cairo : licence SIL OFL (voir `www/fonts/`).
 
 ---
@@ -50,20 +53,22 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 
 ## محتوى الحزمة
 - `www/` : ملفات البرنامج، وهو المجلد الذي تنشره على Cloudflare Pages. انشره كاملاً بكل ملفاته (ومنها `_worker.js` و`_routes.json` اللذان يشغّلان تنزيل التلاوات).
-- `firestore.rules` : قواعد قاعدة البيانات التي تنسخها إلى Firebase، وفيها إدارة المالك لصفحة `www/admin.html` (دخول Google، أول حساب يصبح المالك). **تنبيه: أول حساب Google يدخل إلى `admin.html` يصبح مالك المشروع، فادخل بنفسك فور نشر القواعد وقبل مشاركة عنوان الموقع.**
+- `firestore.rules` : قواعد قاعدة البيانات التي تنسخها إلى Firebase. تعطي البرنامج صلاحياته المعتادة، وتعطي المالك (صفحة `www/admin.html`) إدارة الأسر.
 - `LICENSE` : الترخيص.
 
 ## ما تحتاجه
 حساب Google واحد للدخول إلى Firebase وإلى Cloudflare، وحاسوب أو هاتف، ونحو 20 إلى 30 دقيقة.
 
 ## ملخص التثبيت
-1. أنشئ مشروعاً في Firebase وفعّل Firestore (وضع الإنتاج)، وانسخ محتوى `firestore.rules` في تبويب Rules ثم Publish.
-2. من إعدادات المشروع انسخ **Project ID** و**Web API Key** (بتسجيل تطبيق ويب).
-3. في Firestore أنشئ مجموعة `families` ووثيقة معرّفها **رمز عائلتك** (طويل وعشوائي) وفيها الحقل `state` (boolean) = `true`.
-4. أنشئ حساباً في Cloudflare، ثم: Workers & Pages ← Create ← Pages ← Upload assets، وسمِّ المشروع، ثم اسحب المجلد `www` نفسه (لا الملف المضغوط) واضغط Deploy. لا تربطه بـ GitHub.
-5. افتح الرابط: `https://موقعك.pages.dev/#pid=PROJECT_ID&key=API_KEY&code=FAMILY_CODE` ثم ثبّت البرنامج على الشاشة الرئيسية.
-
-
+1. نزّل آخر ملف مضغوط من تبويب **Releases** وفُكّ ضغطه.
+2. أنشئ مشروعاً في Firebase وفعّل Firestore (وضع الإنتاج)، وانسخ محتوى `firestore.rules` في تبويب Rules ثم Publish.
+3. من إعدادات المشروع سجّل تطبيق ويب وانسخ **Project ID** و**Web API Key**.
+4. في Firebase ← **Authentication** فعّل الدخول بحساب **Google**.
+5. أنشئ حساباً في Cloudflare، ثم: Workers & Pages ← Create ← Pages ← Upload assets، وسمِّ المشروع، ثم اسحب المجلد `www` نفسه (لا الملف المضغوط) واضغط Deploy. لا تربطه بـ GitHub.
+6. في Firebase ← Authentication ← Settings ← **النطاقات المصرّح بها** أضف عنوان موقعك `موقعك.pages.dev`.
+7. افتح `https://موقعك.pages.dev/admin.html#pid=PROJECT_ID&key=API_KEY` وادخل بحساب Google.
+   **تنبيه: أول حساب Google يدخل إلى `admin.html` يصبح مالك المشروع، فادخل بنفسك فوراً وقبل مشاركة عنوان الموقع.**
+8. من صفحة الإدارة **أنشئ أسرة**: يُولَّد رمزها السري تلقائياً. أرسل إلى الوالدين الرابط أو رمز QR المعروض، فيفتحونه ثم يثبّتون البرنامج على الشاشة الرئيسية.
 
 ## الاستماع
 - الصوت من خادمين تختار بينهما من الإعدادات: `cdn.islamic.network` و`everyayah.com`.
@@ -97,4 +102,4 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 ## ملاحظات
 - بيانات كل أسرة تُحفظ في مشروع Firebase الخاص بصاحب الاستضافة، وهو قادر على الاطلاع عليها من لوحة Firebase.
 - المقاطع الصوتية تُجلب من خادمين خارجيين (`cdn.islamic.network` و`everyayah.com`) ولا تخصّنا، وتخضع لشروط مزوّديها.
-- لا يحتوي البرنامج نفسه على نص القرآن، فقط أسماء السور وأعداد الآيات وتقسيم الأثمان والأحزاب. صفحات المصحف تُجلب من `cdn.quran.ws` عند فتحها، وتخضع لشروط مزوّدها.
+- صفحات المصحف تُعرض داخل البرنامج (زر 📖)، لكنها غير محفوظة في هذا المستودع: تُجلب عند فتحها من `cdn.quran.ws` (رسم مجمع الملك فهد، CC BY 4.0) واحتياطياً من `raw.githubusercontent.com`، ثم تُحفظ على الجهاز (آخر 60 صفحة، أو المصحف كاملاً لمن عنده `canDownload`). والتلاوات كذلك من خوادم خارجية، وكلاهما يخضع لشروط مزوّديه.
