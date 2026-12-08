@@ -1,0 +1,12 @@
+# Secrets et fichiers locaux : ne jamais publier
+*.keystore
+*.jks
+*.apk
+*.aab
+*password*
+*.env
+.env*
+CLAUDE.md
+node_modules/
+.DS_Store
+Thumbs.db

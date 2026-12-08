@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>إدارة العائلات</title>
+<style>
+:root{--bg:#f2f6f3;--card:#fff;--ink:#14231f;--mute:#5d6f69;--line:#d9e3de;--pine:#0f4c45;--onpine:#fff;--red:#c0392b;--redbg:#fbeeee;--amber:#fff6dc;--amberi:#7a5a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a17;--card:#162420;--ink:#ece6d3;--mute:#9fb3ac;--line:#27403a;--pine:#3fb8a5;--onpine:#0b1b17;--red:#ff8a7a;--redbg:#2a1b19;--amber:#2c2612;--amberi:#f0d27a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic",Tahoma,sans-serif;font-size:16px;padding:0 14px 40px;max-width:640px;margin-inline:auto;padding-top:env(safe-area-inset-top,0)}
+h1{font-size:19px;margin:0}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;gap:10px}
+.x{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--ink);flex:none}
+.grh{margin:14px 4px 6px;font-weight:700;font-size:15px;color:var(--pine)}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:52px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:start;cursor:default}
+button.row{cursor:pointer}.row+.row{border-top:1px solid var(--line)}
+.row .sl{flex:1;min-width:0}.row small{display:block;color:var(--mute);font-size:12.5px;line-height:1.6;word-break:break-all}
+.ic{width:30px;height:30px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.chev{color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:700;margin-top:8px;padding:0 12px;color:var(--ink);width:100%;cursor:pointer}
+.pri{background:var(--pine);color:var(--onpine);border-color:var(--pine)}
+.dng{color:var(--red);background:var(--redbg);border-color:var(--red)}
+.btn[disabled]{opacity:.5}
+.note{background:var(--amber);color:var(--amberi);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:10px 0}
+.err{background:var(--redbg);color:var(--red)}
+.pill{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg);color:var(--mute);border:0;font-family:inherit}
+.on{color:var(--pine)}
+.inp{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:64px;text-align:center;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.row .inp{width:auto;max-width:200px}
+.code{font-family:ui-monospace,monospace;direction:ltr;text-align:left;font-size:13px;word-break:break-all;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 14px 10px}
+.swc{appearance:none;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;border:0}
+.swc:checked{background:var(--pine)}
+.swc:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:var(--card);transition:inset-inline-start .15s}
+.swc:checked:after{inset-inline-start:23px;background:var(--onpine)}
+.qr{display:flex;justify-content:center;padding:12px;background:#fff}.qr svg{width:200px;height:200px}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;padding:9px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.seg .a{background:var(--pine);color:var(--onpine);border-color:var(--pine)}
+textarea{direction:ltr;text-align:left;width:100%;min-height:320px;background:#050b18;color:#9ef0c4;border:0;border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5;margin:8px 0}
+.tw{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{padding:3px 4px}th{color:var(--mute);font-weight:600}
+td .inp{min-width:64px;width:72px;margin:2px}
+.s{display:none}.s.on2{display:block}
+.lbar{display:flex;justify-content:flex-end;padding-top:10px}.lang{min-width:46px;height:32px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0 12px}
+html[dir=ltr] .chev{transform:scaleX(-1)}
+html[dir=ltr] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.toast{pointer-events:none;position:fixed;bottom:18px;inset-inline:14px;max-width:612px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14px;display:none;z-index:9}
+label.f{display:block;margin:10px 4px 4px;font-size:14px;color:var(--mute)}
+.ltr{direction:ltr;text-align:left}
+</style></head><body>
+<div class="lbar"><button class="lang" id="lang" aria-label="Language / اللغة">FR</button></div>
+<div id="toast" class="toast" role="status"></div>
+
+<!-- 0 : مشروع Firebase -->
+<div class="s" id="s0"><div class="hd"><h1>إدارة العائلات</h1></div>
+ <div class="grh">مشروع Firebase</div>
+ <div class="grp" style="padding:4px 14px 14px">
+  <label class="f" for="pid">Project ID</label><input class="inp ltr" id="pid" autocomplete="off" autocapitalize="off">
+  <label class="f" for="key">Web API Key</label><input class="inp ltr" id="key" autocomplete="off" autocapitalize="off">
+ </div>
+ <div class="note">هذه الصفحة للمسؤول (صاحب مشروع Firebase) فقط. لا تُظهر هذا الرابط للأطفال.</div>
+ <div class="btn pri" id="go0" role="button" tabindex="0">متابعة</div>
+</div>
+
+<!-- 1 : تسجيل الدخول / تعيين المالك -->
+<div class="s" id="s1"><div class="hd"><h1>تسجيل الدخول</h1><button class="x" data-go="0" aria-label="رجوع">✕</button></div>
+ <div class="grh">مشروع Firebase</div><div class="grp"><div class="row"><span class="ic">🔥</span><span class="sl"><span>المشروع</span><small class="ltr" id="pj1" data-dyn="1"></small></span></div></div>
+ <div id="claimnote" class="note" hidden>لم يُعيَّن مالك لهذا المشروع بعد. أول حساب Google يسجّل الدخول الآن يصبح <b>المالك الوحيد</b>. افعل ذلك فور إنشاء المشروع.</div>
+ <div id="e1" data-dyn="1" class="note err" hidden></div>
+ <button class="btn pri" id="gsign">🔐 الدخول بحساب Google</button>
+ <button class="btn pri" id="gclaim" hidden>👑 تعيين هذا الحساب مالكاً للمشروع</button>
+ <div class="note" style="background:var(--bg);color:var(--mute)">إن ظهر الخطأ <b dir="ltr">auth/unauthorized-domain</b> فأضف نطاق هذا الموقع في Firebase ← Authentication ← Settings ← Authorized domains. وفعّل مزوّد Google في Authentication ← Sign-in method.</div>
+</div>
+
+<!-- 2 : قائمة العائلات -->
+<div class="s" id="s2"><div class="hd"><h1>إدارة العائلات</h1><button class="x" id="out" aria-label="خروج">⎋</button></div>
+ <div class="grh">الحساب</div><div class="grp"><div class="row"><span class="ic">👤</span><span class="sl"><span>المالك</span><small class="ltr" id="who" data-dyn="1"></small></span><span class="pill on">متصل</span></div></div>
+ <div class="grh" id="fcount" data-dyn="1">العائلات</div><div class="grp" id="flist" data-dyn="1"></div>
+ <button class="btn pri" data-go="3">＋ إنشاء عائلة جديدة</button>
+</div>
+
+<!-- 3 : عائلة جديدة -->
+<div class="s" id="s3"><div class="hd"><h1>عائلة جديدة</h1><button class="x" data-go="2" aria-label="رجوع">✕</button></div>
+ <div class="grh">الاسم</div><div class="grp"><div class="row"><span class="sl">اسم العائلة (للتمييز فقط)</span><input class="inp" id="nname" autocomplete="off"></div></div>
+ <div class="grh">رمز العائلة</div><div class="grp"><div class="row"><span class="sl">رمز عشوائي طويل<small>هو السرّ الذي يحمي البيانات. لا تشاركه علناً.</small></span><button class="pill" id="regen">🎲 تجديد</button></div><div class="code" id="ncode" data-dyn="1"></div></div>
+ <div class="grh">الإعدادات الأولية</div><div class="grp">
+  <label class="row"><span class="ic">✅</span><span class="sl">العائلة نشطة</span><input type="checkbox" class="swc" id="nstate" checked></label>
+  <label class="row"><span class="ic">⬇</span><span class="sl">السماح بتنزيل السور كاملة</span><input type="checkbox" class="swc" id="ndl"></label>
+  <label class="row"><span class="ic">⏰</span><span class="sl">تنبيه المراجعة (أيام)</span><input class="inp" id="nlate" type="number" min="0" max="365" value="0" inputmode="numeric"></label>
+ </div>
+ <button class="btn pri" id="ncreate">إنشاء العائلة</button><button class="btn" data-go="2">إلغاء</button>
+</div>
+
+<!-- 4 : عائلة -->
+<div class="s" id="s4"><div class="hd"><h1 id="ft" data-dyn="1">العائلة</h1><button class="x" data-go="2" aria-label="رجوع">✕</button></div>
+ <div class="grh">الإعدادات</div><div class="grp">
+  <label class="row"><span class="ic">🏷</span><span class="sl">اسم العائلة</span><input class="inp" id="dname" maxlength="60" autocomplete="off"></label>
+  <label class="row"><span class="ic">✅</span><span class="sl">العائلة نشطة<small>إيقافها يمنع كل الأجهزة من المزامنة</small></span><input type="checkbox" class="swc" id="dstate"></label>
+  <label class="row"><span class="ic">⬇</span><span class="sl">تنزيل السور كاملة</span><input type="checkbox" class="swc" id="ddl"></label>
+  <label class="row"><span class="ic">⏰</span><span class="sl">تنبيه المراجعة (أيام)</span><input class="inp" id="dlate" type="number" min="0" max="365" inputmode="numeric"></label>
+ </div>
+ <button class="btn pri" id="dsave">💾 حفظ الإعدادات</button>
+ <div class="grh">روابط التثبيت</div><div class="grp">
+  <button class="row" id="lp"><span class="ic">👨‍👩‍👧</span><span class="sl">رابط الآباء<small>لكل هواتف الأسرة</small></span><span class="pill">نسخ</span></button>
+  <div class="qr" id="qr"></div>
+  <div class="note" style="margin:0 14px 12px">الرابط يحوي سرّ العائلة: أرسله لأفرادها فقط.</div>
+ </div>
+ <div class="grh">الأطفال والبيانات</div><div class="grp">
+  <button class="row" data-go="5"><span class="ic">🧒</span><span class="sl" id="kcnt" data-dyn="1">الأطفال</span><span class="chev">‹</span></button>
+  <button class="row" id="dlall"><span class="ic">💾</span><span class="sl">تنزيل نسخة كاملة (JSON)</span><span class="chev">⬇</span></button>
+ </div>
+ <button class="btn dng" id="delask">🗑 حذف العائلة نهائياً</button>
+ <div id="delbox" hidden><div class="note err"><span>سيُحذف كل الأطفال وبياناتهم نهائياً من Firebase. </span><span>للتأكيد اكتب آخر 4 أحرف من رمز العائلة: </span><b class="ltr" id="del4" data-dyn="1"></b></div>
+  <input class="inp ltr" id="delin" style="width:100%;max-width:none" autocomplete="off" autocapitalize="off"><button class="btn dng" id="delgo" disabled>تأكيد الحذف النهائي</button></div>
+</div>
+
+<!-- 5 : الأطفال -->
+<div class="s" id="s5"><div class="hd"><h1>الأطفال</h1><button class="x" data-go="4" aria-label="رجوع">✕</button></div>
+ <div class="grp" id="klist" data-dyn="1"></div>
+</div>
+
+<!-- 6 : الوضع المتقدم -->
+<div class="s" id="s6"><div class="hd"><h1 id="at" data-dyn="1">الوضع المتقدم</h1><button class="x" data-go="5" aria-label="رجوع">✕</button></div>
+ <div class="note">⚠ تعديل البيانات الخام قد يتلف بيانات الطفل. تُحفظ نسخة تلقائية على هذا الجهاز قبل كل حفظ، ويُتحقَّق من صحة JSON. للتعديلات على السجلات (d, t, s) ارفع قيمة <b dir="ltr">u</b> للسجل المعدَّل وإلا قد تغلبه نسخة الهاتف عند الدمج.</div>
+ <div class="seg"><button id="t1" class="a">JSON كامل</button><button id="t2">المنحنيات</button><button id="t3">إجبار المزامنة</button></div>
+ <div id="p1"><textarea id="jtx" spellcheck="false"></textarea>
+  <button class="btn" id="jval">✓ تحقق من JSON</button><button class="btn" id="jdl">⬇ تنزيل</button><button class="btn" id="jrest">↩ استرجاع آخر نسخة تلقائية</button>
+  <button class="btn pri" id="jsave">💾 حفظ (مع نسخة تلقائية)</button></div>
+ <div id="p2" hidden>
+  <div class="seg"><button id="cw" class="a">أسبوعي (cp.w)</button><button id="cm">شهري (cp.m)</button></div>
+  <div class="row" style="border:1px solid var(--line);border-radius:12px;background:var(--card);gap:8px"><input class="inp ltr" id="ckey" placeholder="2026-12-13" style="flex:1;max-width:none"><button class="pill on" id="cadd">＋ إضافة مفتاح</button></div>
+  <div class="grh">الأعمدة</div><div class="grp"><div class="row"><span class="sl ltr" style="font-size:13px;line-height:1.8">[0] MA آيات محفوظة · [1] MS سور محفوظة · [2] MH أحزاب محفوظة · [3] RA مجموع آيات المراجعة · [4] RS مجموع سور المراجعة · [5] RH مجموع أحزاب المراجعة · [6] MT أثمان محفوظة · [7] RT مجموع أثمان المراجعة</span></div></div>
+  <div class="tw" dir="ltr"><table id="ctab" data-dyn="1"></table></div>
+  <button class="btn pri" id="csave">💾 حفظ الطفل ومزامنة القائمة</button></div>
+ <div id="p3" hidden><div class="note">يضع قيمة <b dir="ltr">u</b> للطفل وللقائمة على «الآن» ليعيد كل هاتف قراءة بيانات هذا الطفل في المزامنة التالية.</div>
+  <button class="btn pri" id="fsync">⚡ إجبار المزامنة الآن</button></div>
+</div>
+
+<script src="admin-qr.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const FBV="10.14.1";
+let cfg={pid:"",key:""},fb=null,me=null,fams=[],fam=null,kid=null,kidData=null,cmode="w",cpWork=null,qrMode="p";
+const LS=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",4500)}
+
+/* ---------- langue : العربية / Français ---------- */
+const AR_RE=/[\u0600-\u06ff]/;
+let LANG=LS("adm-lang")||((navigator.language||"").toLowerCase().startsWith("fr")?"fr":"ar");
+const FR={"اسم العائلة": "Nom de la famille", "إدارة العائلات": "Administration des familles", "مشروع Firebase": "Projet Firebase", "هذه الصفحة للمسؤول (صاحب مشروع Firebase) فقط. لا تُظهر هذا الرابط للأطفال.": "Cette page est réservée à l'administrateur (propriétaire du projet Firebase). Ne montrez pas ce lien aux enfants.", "متابعة": "Continuer", "تسجيل الدخول": "Connexion", "المشروع": "Projet", "لم يُعيَّن مالك لهذا المشروع بعد. أول حساب Google يسجّل الدخول الآن يصبح <b>المالك الوحيد</b>. افعل ذلك فور إنشاء المشروع.": "Ce projet n'a pas encore de propriétaire. Le premier compte Google qui se connecte maintenant devient <b>le seul propriétaire</b>. Faites-le dès la création du projet.", "🔐 الدخول بحساب Google": "🔐 Se connecter avec Google", "👑 تعيين هذا الحساب مالكاً للمشروع": "👑 Devenir propriétaire du projet avec ce compte", "إن ظهر الخطأ <b dir=\"ltr\">auth/unauthorized-domain</b> فأضف نطاق هذا الموقع في Firebase ← Authentication ← Settings ← Authorized domains. وفعّل مزوّد Google في Authentication ← Sign-in method.": "Si l'erreur <b dir=\"ltr\">auth/unauthorized-domain</b> apparaît, ajoutez le domaine de ce site dans Firebase → Authentication → Settings → Authorized domains. Activez aussi le fournisseur Google dans Authentication → Sign-in method.", "الحساب": "Compte", "المالك": "Propriétaire", "متصل": "Connecté", "＋ إنشاء عائلة جديدة": "＋ Créer une famille", "عنوان موقع الأطفال (لرابط الأطفال)": "Adresse du site des enfants (pour le lien enfants)", "عائلة جديدة": "Nouvelle famille", "الاسم": "Nom", "اسم العائلة (للتمييز فقط)": "Nom de la famille (pour s'y retrouver)", "رمز العائلة": "Code de la famille", "رمز عشوائي طويل<small>هو السرّ الذي يحمي البيانات. لا تشاركه علناً.</small>": "Code aléatoire long<small>C'est le secret qui protège les données. Ne le partagez pas publiquement.</small>", "🎲 تجديد": "🎲 Régénérer", "الإعدادات الأولية": "Réglages de départ", "العائلة نشطة": "Famille active", "السماح بتنزيل السور كاملة": "Autoriser le téléchargement des sourates entières", "تنبيه المراجعة (أيام)": "Alerte de révision (jours)", "إنشاء العائلة": "Créer la famille", "إلغاء": "Annuler", "الإعدادات": "Réglages", "العائلة نشطة<small>إيقافها يمنع كل الأجهزة من المزامنة</small>": "Famille active<small>La désactiver bloque la synchronisation de tous les appareils</small>", "تنزيل السور كاملة": "Téléchargement des sourates entières", "💾 حفظ الإعدادات": "💾 Enregistrer les réglages", "روابط التثبيت": "Liens d'installation", "رابط الآباء<small>لكل هواتف الأسرة</small>": "Lien parents<small>Pour tous les téléphones de la famille</small>", "نسخ": "Copier", "رابط الأطفال": "Lien enfants", "QR الآباء": "QR parents", "QR الأطفال": "QR enfants", "الرابط يحوي سرّ العائلة: أرسله لأفرادها فقط.": "Le lien contient le secret de la famille : envoyez-le uniquement à ses membres.", "الأطفال والبيانات": "Enfants et données", "تنزيل نسخة كاملة (JSON)": "Télécharger une sauvegarde complète (JSON)", "🗑 حذف العائلة نهائياً": "🗑 Supprimer définitivement la famille", "سيُحذف كل الأطفال وبياناتهم نهائياً من Firebase.": "Tous les enfants et leurs données seront supprimés définitivement de Firebase. ", "للتأكيد اكتب آخر 4 أحرف من رمز العائلة:": "Pour confirmer, saisissez les 4 derniers caractères du code de la famille : ", "تأكيد الحذف النهائي": "Confirmer la suppression définitive", "الأطفال": "Enfants", "⚠ تعديل البيانات الخام قد يتلف بيانات الطفل. تُحفظ نسخة تلقائية على هذا الجهاز قبل كل حفظ، ويُتحقَّق من صحة JSON. للتعديلات على السجلات (d, t, s) ارفع قيمة <b dir=\"ltr\">u</b> للسجل المعدَّل وإلا قد تغلبه نسخة الهاتف عند الدمج.": "⚠ Modifier les données brutes peut abîmer les données de l'enfant. Une sauvegarde automatique est gardée sur cet appareil avant chaque enregistrement, et le JSON est vérifié. Pour modifier des enregistrements (d, t, s), augmentez la valeur <b dir=\"ltr\">u</b> de l'enregistrement modifié, sinon la version du téléphone peut l'emporter à la fusion.", "JSON كامل": "JSON complet", "المنحنيات": "Courbes", "إجبار المزامنة": "Forcer la synchro", "✓ تحقق من JSON": "✓ Vérifier le JSON", "⬇ تنزيل": "⬇ Télécharger", "↩ استرجاع آخر نسخة تلقائية": "↩ Restaurer la dernière sauvegarde automatique", "💾 حفظ (مع نسخة تلقائية)": "💾 Enregistrer (avec sauvegarde automatique)", "أسبوعي (cp.w)": "Hebdomadaire (cp.w)", "شهري (cp.m)": "Mensuel (cp.m)", "＋ إضافة مفتاح": "＋ Ajouter une clé", "الأعمدة": "Colonnes", "[0] MA آيات محفوظة · [1] MS سور محفوظة · [2] MH أحزاب محفوظة · [3] RA مجموع آيات المراجعة · [4] RS مجموع سور المراجعة · [5] RH مجموع أحزاب المراجعة · [6] MT أثمان محفوظة · [7] RT مجموع أثمان المراجعة": "[0] MA versets mémorisés · [1] MS sourates mémorisées · [2] MH hizbs mémorisés · [3] RA total versets révisés · [4] RS total sourates révisées · [5] RH total hizbs révisés · [6] MT thumns mémorisés · [7] RT total thumns révisés", "💾 حفظ الطفل ومزامنة القائمة": "💾 Enregistrer l'enfant et synchroniser la liste", "يضع قيمة <b dir=\"ltr\">u</b> للطفل وللقائمة على «الآن» ليعيد كل هاتف قراءة بيانات هذا الطفل في المزامنة التالية.": "Met la valeur <b dir=\"ltr\">u</b> de l'enfant et de la liste à « maintenant » pour que chaque téléphone relise les données de cet enfant à la prochaine synchronisation.", "⚡ إجبار المزامنة الآن": "⚡ Forcer la synchronisation maintenant", "عائلة أحمد": "Famille Ahmed", "رجوع": "Retour", "خروج": "Se déconnecter", " · الوضع المتقدم": " · Mode avancé", "المفتاح": "Clé", "JSON صالح لكن الحقل id مختلف.": "JSON valide, mais le champ id est différent.", "JSON صالح ✓": "JSON valide ✓", "JSON غير صالح: ": "JSON invalide : ", "JSON غير صالح: الحقل id يجب أن يساوي معرّف الطفل.": "JSON invalide : le champ id doit être égal à l'identifiant de l'enfant.", "أدخل Project ID و API Key صحيحين.": "Saisissez un Project ID et une API Key valides.", "أدخل عنوان موقع الأطفال أولاً (قائمة العائلات).": "Saisissez d'abord l'adresse du site des enfants (liste des familles).", "أدخل عنوان موقع الأطفال أولاً.": "Saisissez d'abord l'adresse du site des enfants.", "أدخل عنوان موقع الأطفال في قائمة العائلات": "Saisissez l'adresse du site des enfants dans la liste des familles", "الأطفال (": "Enfants (", "العائلات (": "Familles (", "العائلة غير موجودة.": "Famille introuvable.", "العائلة": "Famille", "المفتاح تاريخ بصيغة 2026-12-13": "La clé est une date au format 2026-12-13", "المفتاح موجود.": "Cette clé existe déjà.", "النطاق غير مسموح: أضفه في Authentication ← Settings ← Authorized domains.": "Domaine non autorisé : ajoutez-le dans Authentication → Settings → Authorized domains.", "انسخ الرابط يدوياً: ": "Copiez le lien à la main : ", "بدون اسم": "Sans nom", "تجاوز الحد المجاني اليوم. حاول لاحقاً.": "Limite gratuite du jour dépassée. Réessayez plus tard.", "تعذّر تحميل Firebase Auth (يلزم اتصال بالإنترنت).": "Impossible de charger Firebase Auth (connexion Internet requise).", "تم إنشاء العائلة.": "Famille créée.", "تم الحفظ ومزامنة القائمة.": "Enregistré, liste synchronisée.", "تم الحفظ، ستصل التعديلات للهواتف في المزامنة التالية.": "Enregistré : les téléphones recevront les changements à la prochaine synchronisation.", "تم النسخ.": "Copié.", "تم تعيين مالك آخر مسبقاً.": "Un autre propriétaire a déjà été désigné.", "تم تعيينك مالكاً للمشروع.": "Vous êtes maintenant propriétaire du projet.", "تم تنزيل النسخة.": "Sauvegarde téléchargée.", "تم حذف العائلة.": "Famille supprimée.", "تم حفظ الإعدادات.": "Réglages enregistrés.", "تم وضع آخر نسخة في المحرّر. اضغط حفظ لتطبيقها.": "Dernière sauvegarde placée dans l'éditeur. Appuyez sur Enregistrer pour l'appliquer.", "تم: ستعيد الهواتف قراءة بيانات هذا الطفل.": "Fait : les téléphones reliront les données de cet enfant.", "خطأ غير متوقع": "Erreur inattendue", "غير موجود.": "Introuvable.", "فشل تسجيل الدخول: ": "Échec de la connexion : ", "فعّل مزوّد Google في Authentication ← Sign-in method.": "Activez le fournisseur Google dans Authentication → Sign-in method.", "لا أطفال بعد. يضيفهم الآباء من التطبيق.": "Pas encore d'enfants. Les parents les ajoutent depuis l'application.", "لا بيانات لهذا الطفل.": "Aucune donnée pour cet enfant.", "لا توجد عائلات بعد.": "Aucune famille pour l'instant.", "لا توجد نسخة تلقائية.": "Aucune sauvegarde automatique.", "لا صلاحية: انشر قواعد الأمان الخاصة بالمالك (firestore-famille-privee.rules) وتأكد أنك المالك.": "Accès refusé : publiez les règles de sécurité du propriétaire (firestore-famille-privee.rules) et vérifiez que vous êtes le propriétaire.", "موجود مسبقاً.": "Existe déjà.", "هذا الحساب ليس مالك المشروع.": "Ce compte n'est pas le propriétaire du projet.", "حذف": "Supprimer"};
+const T=s=>LANG==="fr"&&FR[s]!==undefined?FR[s]:s;
+function trDom(){
+  document.querySelectorAll("body *").forEach(el=>{
+    if(el.closest("[data-dyn],script,style,textarea,#lang"))return;
+    if(el.parentElement&&el.parentElement.closest("[data-ark]"))return;
+    for(const [a,d] of [["placeholder","arph"],["aria-label","aral"]]){const v=el.getAttribute(a);if(el.dataset[d]===undefined&&v&&AR_RE.test(v))el.dataset[d]=v;if(el.dataset[d]!==undefined)el.setAttribute(a,T(el.dataset[d]))}
+    if(el.dataset.ark===undefined){
+      const hasEl=el.children.length>0,hasTxt=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+      let k=null,m="t";if(!hasEl&&hasTxt)k=el.textContent.trim();else if(hasEl&&hasTxt){k=el.innerHTML.trim();m="h"}
+      if(k&&AR_RE.test(k)){el.dataset.ark=k;el.dataset.arm=m}
+    }
+    if(el.dataset.ark!==undefined){const t=T(el.dataset.ark);if(el.dataset.arm==="h")el.innerHTML=t;else el.textContent=t}
+  });
+}
+function rerender(){
+  renderFams();
+  if(fam)famTitles();
+  if(kidData){kidTitle();if(!$("p2").hidden)drawCp()}
+  if(fam&&$("s5").classList.contains("on2"))listKids();
+}
+function setLang(l){LANG=l;SS("adm-lang",l);const h=document.documentElement;h.lang=l;h.dir=l==="fr"?"ltr":"rtl";h.dataset.l=l;document.title=l==="fr"?"Administration des familles":"إدارة العائلات";$("lang").textContent=l==="fr"?"عربي":"Français";trDom();rerender()}
+$("lang").onclick=()=>setLang(LANG==="fr"?"ar":"fr");
+function show(n){document.querySelectorAll(".s").forEach(x=>x.classList.remove("on2"));$("s"+n).classList.add("on2");window.scrollTo(0,0)}
+function errMsg(e){const s=e&&e.status;if(s===403)returnT("لا صلاحية: انشر قواعد الأمان الخاصة بالمالك (firestore-famille-privee.rules) وتأكد أنك المالك.");if(s===404)returnT("غير موجود.");if(s===409)returnT("موجود مسبقاً.");if(s===429)returnT("تجاوز الحد المجاني اليوم. حاول لاحقاً.");return (e&&e.message)||T("خطأ غير متوقع")}
+/* ---------- Firebase Auth (SDK officiel chargé à la demande) ---------- */
+async function loadFb(){
+  if(fb)return fb;
+  const [app,au]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-auth.js`)]);
+  const a=app.initializeApp({apiKey:cfg.key,authDomain:cfg.pid+".firebaseapp.com",projectId:cfg.pid});
+  fb={au,auth:au.getAuth(a)};return fb;
+}
+async function tok(){return fb.auth.currentUser?fb.auth.currentUser.getIdToken():""}
+/* ---------- Firestore REST (jeton du propriétaire) ---------- */
+const BASE=()=>`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.pid)}/databases/(default)/documents/`;
+async function fs(method,path,body,q){
+  const r=await fetch(BASE()+path+"?"+(q?q+"&":"")+"key="+encodeURIComponent(cfg.key),{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+await tok()},body:body?JSON.stringify(body):undefined});
+  if(r.status===404&&method==="GET")return null;
+  if(!r.ok){const e=new Error("HTTP "+r.status);e.status=r.status;try{e.message=((await r.json()).error||{}).message||e.message}catch(x){}throw e}
+  return method==="DELETE"?{}:r.json();
+}
+const sv=s=>({stringValue:s}),bv=b=>({booleanValue:!!b}),iv=n=>({integerValue:String(n)});
+const rd=d=>{const f=(d&&d.fields)||{};return{state:f.state?f.state.booleanValue!==false:true,dl:f.canDownload&&f.canDownload.booleanValue===true,late:f.lateDays?+f.lateDays.integerValue||0:0,name:f.name?f.name.stringValue:"",roster:(()=>{try{return JSON.parse(f.roster.stringValue)}catch(e){return[]}})()}};
+const codeOf=d=>d.name.split("/").pop();
+async function listFams(){const r=await fs("GET","families","","pageSize=300");fams=((r&&r.documents)||[]).map(d=>({code:codeOf(d),...rd(d)}));}
+function patchMask(path,fields){return fs("PATCH",path,{fields},Object.keys(fields).map(k=>"updateMask.fieldPaths="+k).join("&"))}
+/* ---------- connexion ---------- */
+function setCfg(){cfg={pid:$("pid").value.trim(),key:$("key").value.trim()};SS("adm-cfg",JSON.stringify(cfg))}
+$("go0").onclick=()=>{setCfg();if(!/^[a-z0-9-]{4,}$/i.test(cfg.pid)||cfg.key.length<20){toast(T("أدخل Project ID و API Key صحيحين."));return}$("pj1").textContent=cfg.pid;$("e1").hidden=true;show(1);startAuth()};
+async function startAuth(){
+  try{await loadFb();
+    fb.au.onAuthStateChanged(fb.auth,u=>{if(u&&!me)afterSign(u)});
+  }catch(e){showE1(T("تعذّر تحميل Firebase Auth (يلزم اتصال بالإنترنت)."))}
+}
+function showE1(m){$("e1").textContent=m;$("e1").hidden=false}
+$("gsign").onclick=async()=>{
+  $("e1").hidden=true;
+  try{await loadFb();const p=new fb.au.GoogleAuthProvider();
+    const r=await fb.au.signInWithPopup(fb.auth,p);await afterSign(r.user)}
+  catch(e){const c=(e&&e.code)||"";showE1(c==="auth/unauthorized-domain"?T("النطاق غير مسموح: أضفه في Authentication ← Settings ← Authorized domains."):c==="auth/operation-not-allowed"?T("فعّل مزوّد Google في Authentication ← Sign-in method."):(T("فشل تسجيل الدخول: ")+(c||e.message)))}
+};
+async function afterSign(u){
+  try{
+    const o=await fs("GET","config/owner");
+    if(!o){me=u;$("claimnote").hidden=false;$("gclaim").hidden=false;$("gsign").hidden=true;return}
+    const uid=o.fields.uid.stringValue;
+    if(uid!==u.uid){showE1(T("هذا الحساب ليس مالك المشروع."));me=null;try{await fb.au.signOut(fb.auth)}catch(e){}return}
+    me=u;await enter();
+  }catch(e){showE1(errMsg(e))}
+}
+$("gclaim").onclick=async()=>{
+  try{await fs("POST","config",{fields:{uid:sv(me.uid),email:sv(me.email||""),at:iv(Date.now())}},"documentId=owner");toast(T("تم تعيينك مالكاً للمشروع."));await enter()}
+  catch(e){showE1(e.status===409?T("تم تعيين مالك آخر مسبقاً."):errMsg(e))}
+};
+async function enter(){$("who").textContent=me.email||me.uid;await refresh();show(2)}
+$("out").onclick=async()=>{try{await fb.au.signOut(fb.auth)}catch(e){}me=null;$("gclaim").hidden=true;$("gsign").hidden=false;$("claimnote").hidden=true;show(0)};
+async function refresh(){
+  try{await listFams()}catch(e){toast(errMsg(e));fams=[]}
+  renderFams();
+}
+function renderFams(){
+  $("fcount").textContent=T("العائلات (")+fams.length+")";
+  const l=$("flist");l.innerHTML="";
+  if(!fams.length){l.innerHTML='<div class="row"><span class="sl"><small></small></span></div>';l.querySelector("small").textContent=T("لا توجد عائلات بعد.");return}
+  fams.forEach(f=>{const b=document.createElement("button");b.className="row";
+    b.innerHTML='<span class="ic">🏠</span><span class="sl"></span><span class="chev">‹</span>';
+    const sl=b.querySelector(".sl");sl.textContent=f.name||T("بدون اسم");const sm=document.createElement("small");sm.className="ltr";
+    sm.textContent=f.code.slice(0,4)+"… · "+f.roster.filter(x=>!x.del).length+" · "+(f.state?"active":"stopped");sl.appendChild(sm);
+    b.onclick=()=>openFam(f.code);l.appendChild(b)});
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const n=+b.dataset.go;if(n===2)refresh();if(n===3)newForm();if(n===5)listKids();if(n===4&&fam)openFam(fam.code);show(n);if(n===3)setTimeout(()=>$("nname").focus(),50)});
+/* ---------- création ---------- */
+function genCode(){const a=new Uint8Array(32);crypto.getRandomValues(a);const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";return Array.from(a,x=>c[x%c.length]).join("")}
+function newForm(){$("ncode").textContent=genCode();$("nname").value="";$("nstate").checked=true;$("ndl").checked=false;$("nlate").value=0}
+$("regen").onclick=()=>$("ncode").textContent=genCode();
+$("ncreate").onclick=async()=>{
+  const code=$("ncode").textContent,late=Math.max(0,Math.min(365,parseInt($("nlate").value,10)||0));
+  try{$("ncreate").disabled=true;
+    await fs("POST","families",{fields:{state:bv($("nstate").checked),canDownload:bv($("ndl").checked),lateDays:iv(late),name:sv($("nname").value.trim()),roster:sv("[]"),v:iv(2)}},"documentId="+encodeURIComponent(code));
+    toast(T("تم إنشاء العائلة."));await refresh();await openFam(code)}
+  catch(e){toast(errMsg(e))}finally{$("ncreate").disabled=false}
+};
+/* ---------- عائلة ---------- */
+function famTitles(){$("ft").textContent=fam.name||T("العائلة");$("kcnt").textContent=T("الأطفال (")+fam.roster.filter(x=>!x.del).length+")"}
+async function openFam(code){
+  try{const d=await fs("GET","families/"+encodeURIComponent(code));if(!d){toast(T("العائلة غير موجودة."));return}
+    fam={code,...rd(d)};
+    famTitles();$("dname").value=fam.name||"";$("dstate").checked=fam.state;$("ddl").checked=fam.dl;$("dlate").value=fam.late;
+    $("delbox").hidden=true;$("delin").value="";$("delgo").disabled=true;$("del4").textContent=code.slice(-4);
+    qrMode="p";drawQr();show(4)}
+  catch(e){toast(errMsg(e))}
+}
+$("dsave").onclick=async()=>{
+  try{const late=Math.max(0,Math.min(365,parseInt($("dlate").value,10)||0));
+    await patchMask("families/"+encodeURIComponent(fam.code),{name:sv($("dname").value.trim()),state:bv($("dstate").checked),canDownload:bv($("ddl").checked),lateDays:iv(late)});
+    fam.name=$("dname").value.trim();famTitles();
+    toast(T("تم حفظ الإعدادات."))}catch(e){toast(errMsg(e))}
+};
+const siteBase=()=>location.href.replace(/[#?].*$/,"").replace(/[^\/]*$/,"");
+const linkP=()=>siteBase()+"#pid="+encodeURIComponent(cfg.pid)+"&key="+encodeURIComponent(cfg.key)+"&code="+encodeURIComponent(fam.code);
+async function copy(t){try{await navigator.clipboard.writeText(t);toast(T("تم النسخ."))}catch(e){toast(T("انسخ الرابط يدوياً: ")+t)}}
+$("lp").onclick=()=>copy(linkP());
+function drawQr(){const t=linkP();const b=$("qr");if(!t){b.innerHTML="";return}
+  const q=qrcode(0,"M");q.addData(t);q.make();b.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+/* ---------- حذف ---------- */
+$("delask").onclick=()=>{$("delbox").hidden=false;$("delin").focus()};
+$("delin").oninput=()=>$("delgo").disabled=$("delin").value.trim()!==fam.code.slice(-4);
+$("delgo").onclick=async()=>{
+  try{$("delgo").disabled=true;
+    let tok2="";do{const r=await fs("GET","families/"+encodeURIComponent(fam.code)+"/kids","","pageSize=100");const ds=(r&&r.documents)||[];
+      for(const d of ds)await fs("DELETE","families/"+encodeURIComponent(fam.code)+"/kids/"+encodeURIComponent(codeOf(d)));
+      tok2=ds.length?"x":""}while(tok2);
+    await fs("DELETE","families/"+encodeURIComponent(fam.code));
+    toast(T("تم حذف العائلة."));fam=null;await refresh();show(2)}
+  catch(e){toast(errMsg(e));$("delgo").disabled=false}
+};
+/* ---------- نسخة كاملة ---------- */
+const stamp=()=>new Date().toISOString().replace(/[:T]/g,"-").slice(0,19);
+function dlFile(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$("dlall").onclick=async()=>{
+  try{const out={famille:fam.name,exporte:new Date().toISOString(),roster:fam.roster,kids:{}};
+    for(const k of fam.roster.filter(x=>!x.del)){const d=await fs("GET","families/"+encodeURIComponent(fam.code)+"/kids/"+encodeURIComponent(k.id));
+      if(d&&d.fields&&d.fields.data)try{out.kids[k.id]=JSON.parse(d.fields.data.stringValue)}catch(e){}}
+    dlFile("famille-"+stamp()+".json",JSON.stringify(out,null,1));toast(T("تم تنزيل النسخة."))}
+  catch(e){toast(errMsg(e))}
+};
+/* ---------- الأطفال ---------- */
+function listKids(){
+  const l=$("klist");l.innerHTML="";const ks=fam.roster.filter(x=>!x.del);
+  if(!ks.length){l.innerHTML='<div class="row"><span class="sl"><small></small></span></div>';l.querySelector("small").textContent=T("لا أطفال بعد. يضيفهم الآباء من التطبيق.");return}
+  ks.forEach(k=>{const b=document.createElement("button");b.className="row";b.innerHTML='<span class="ic">🧒</span><span class="sl"></span><span class="chev">‹</span>';
+    const sl=b.querySelector(".sl");sl.textContent=k.name||"—";const sm=document.createElement("small");sm.className="ltr";sm.textContent=k.id+" · u="+(k.u||0);sl.appendChild(sm);
+    b.onclick=()=>openKid(k.id);l.appendChild(b)});
+}
+function kidTitle(){$("at").textContent=(kidData.name||"")+T(" · الوضع المتقدم")}
+async function openKid(id){
+  try{const d=await fs("GET","families/"+encodeURIComponent(fam.code)+"/kids/"+encodeURIComponent(id));
+    if(!d||!d.fields||!d.fields.data){toast(T("لا بيانات لهذا الطفل."));return}
+    kid=id;kidData=JSON.parse(d.fields.data.stringValue);
+    kidTitle();$("jtx").value=JSON.stringify(kidData,null,2);
+    tab(1);show(6)}catch(e){toast(errMsg(e))}
+}
+function tab(n){for(let i=1;i<=3;i++){$("t"+i).classList.toggle("a",i===n);$("p"+i).hidden=i!==n}
+  if(n===2){cpWork=JSON.parse(JSON.stringify(kidData.cp||{w:{},m:{}}));cpWork.w=cpWork.w||{};cpWork.m=cpWork.m||{};drawCp()}}
+[1,2,3].forEach(i=>$("t"+i).onclick=()=>tab(i));
+/* نسخة تلقائية محلية */
+const bkKey=()=>"adm-bk-"+fam.code.slice(0,8)+"-"+kid;
+function backup(){let a=[];try{a=JSON.parse(LS(bkKey())||"[]")}catch(e){}a.unshift({t:Date.now(),d:kidData});SS(bkKey(),JSON.stringify(a.slice(0,3)))}
+async function saveKid(newData){
+  if(!newData||typeof newData!=="object"||newData.id!==kid)throw new Error(T("JSON غير صالح: الحقل id يجب أن يساوي معرّف الطفل."));
+  backup();const now=Date.now();newData.u=now;
+  await patchMask("families/"+encodeURIComponent(fam.code)+"/kids/"+encodeURIComponent(kid),{data:sv(JSON.stringify(newData))});
+  const f=await fs("GET","families/"+encodeURIComponent(fam.code));const r=rd(f).roster;
+  const i=r.findIndex(x=>x.id===kid);if(i>=0)r[i].u=now;
+  await patchMask("families/"+encodeURIComponent(fam.code),{roster:sv(JSON.stringify(r)),v:iv(2)});
+  fam.roster=r;kidData=newData;$("jtx").value=JSON.stringify(kidData,null,2);
+}
+$("jval").onclick=()=>{try{const o=JSON.parse($("jtx").value);toast(o&&o.id===kid?T("JSON صالح ✓"):T("JSON صالح لكن الحقل id مختلف."))}catch(e){toast(T("JSON غير صالح: ")+e.message)}};
+$("jdl").onclick=()=>dlFile("enfant-"+stamp()+".json",$("jtx").value);
+$("jrest").onclick=()=>{let a=[];try{a=JSON.parse(LS(bkKey())||"[]")}catch(e){}if(!a.length){toast(T("لا توجد نسخة تلقائية."));return}$("jtx").value=JSON.stringify(a[0].d,null,2);toast(T("تم وضع آخر نسخة في المحرّر. اضغط حفظ لتطبيقها."))};
+$("jsave").onclick=async()=>{let o;try{o=JSON.parse($("jtx").value)}catch(e){toast(T("JSON غير صالح: ")+e.message);return}
+  try{await saveKid(o);toast(T("تم الحفظ، ستصل التعديلات للهواتف في المزامنة التالية."))}catch(e){toast(errMsg(e))}};
+$("fsync").onclick=async()=>{try{await saveKid(JSON.parse(JSON.stringify(kidData)));toast(T("تم: ستعيد الهواتف قراءة بيانات هذا الطفل."))}catch(e){toast(errMsg(e))}};
+/* المنحنيات */
+function drawCp(){
+  $("cw").classList.toggle("a",cmode==="w");$("cm").classList.toggle("a",cmode==="m");
+  const st=cpWork[cmode],keys=Object.keys(st).sort(),t=$("ctab");
+  let h="<tr><th>"+T("المفتاح")+"</th>"+["MA","MS","MH","RA","RS","RH","MT","RT"].map(x=>"<th>"+x+"</th>").join("")+"<th></th></tr>";
+  keys.forEach(k=>{const a=st[k]||[];h+='<tr><th class="ltr">'+k+"</th>"+[0,1,2,3,4,5,6,7].map(i=>'<td><input class="inp" type="number" inputmode="numeric" data-k="'+k+'" data-i="'+i+'" value="'+(a[i]===undefined?"":a[i])+'"></td>').join("")+'<td><button class="pill" data-rm="'+k+T('" aria-label="'+T("حذف")+'">✕</button></td></tr>')});
+  t.innerHTML=h;
+  t.querySelectorAll("input").forEach(x=>x.oninput=()=>{const a=cpWork[cmode][x.dataset.k];a[+x.dataset.i]=x.value===""?0:Math.max(0,parseInt(x.value,10)||0)});
+  t.querySelectorAll("[data-rm]").forEach(x=>x.onclick=()=>{delete cpWork[cmode][x.dataset.rm];drawCp()});
+}
+$("cw").onclick=()=>{cmode="w";drawCp()};$("cm").onclick=()=>{cmode="m";drawCp()};
+$("cadd").onclick=()=>{const k=$("ckey").value.trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||isNaN(Date.parse(k))){toast(T("المفتاح تاريخ بصيغة 2026-12-13"));return}
+  if(cpWork[cmode][k]){toast(T("المفتاح موجود."));return}cpWork[cmode][k]=[0,0,0,0,0,0,0,0];$("ckey").value="";drawCp()};
+$("csave").onclick=async()=>{try{const o=JSON.parse(JSON.stringify(kidData));o.cp=cpWork;await saveKid(o);toast(T("تم الحفظ ومزامنة القائمة."))}catch(e){toast(errMsg(e))}};
+/* ---------- démarrage ---------- */
+(function(){
+  let p=new URLSearchParams(location.hash.replace(/^#/,""));
+  let c={};try{c=JSON.parse(LS("adm-cfg")||"{}")}catch(e){}
+  $("pid").value=p.get("pid")||c.pid||"";$("key").value=p.get("key")||c.key||"";
+  if(p.get("pid")||p.get("key"))history.replaceState(null,"",location.pathname);
+  setLang(LANG);show(0);
+})();
+</script></body></html>
