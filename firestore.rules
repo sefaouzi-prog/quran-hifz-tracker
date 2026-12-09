@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // الأسرة نشطة ما لم يكن الحقل state قيمته false.
+    function actif(f) {
+      return f.get('state', true) != false;
+    }
+
+    // مهلة «المراجعة المتأخرة»: عدد صحيح من 0 إلى 365.
+    function lateOk(nou) {
+      return !('lateDays' in nou) || (nou.lateDays is int && nou.lateDays >= 0 && nou.lateDays <= 365);
+    }
+
+    // مالك المشروع: الحساب المسجَّل في الوثيقة config/owner (يُنشأ مرة واحدة من صفحة admin.html).
+    function owner() {
+      return request.auth != null
+        && exists(/databases/$(db)/documents/config/owner)
+        && get(/databases/$(db)/documents/config/owner).data.uid == request.auth.uid;
+    }
+
+    // أول حساب Google مسجَّل يُنشئ وثيقة المالك (مرة واحدة فقط). لا تعديل ولا حذف من التطبيق.
+    match /config/owner {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'at']);
+      allow list, update, delete: if false;
+    }
+
+    // الأسرة: التطبيق (دون حساب) يقرأ ويعدّل roster وv وlateDays فقط؛ المالك يفعل كل شيء.
+    match /families/{code} {
+      allow get: if true;
+      allow list, create, delete: if owner();
+      allow update: if owner() || (
+        actif(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['roster', 'v', 'lateDays'])
+        && lateOk(request.resource.data)
+      );
+
+      match /kids/{kid} {
+        allow get: if true;
+        allow list: if owner();
+        allow create, update, delete: if owner() || actif(get(/databases/$(db)/documents/families/$(code)).data);
+      }
+    }
+  }
+}

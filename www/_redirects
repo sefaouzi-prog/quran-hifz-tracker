@@ -1,0 +1,4 @@
+# Relais audio (même site -> CDN d'origine) : évite le blocage CORS lors du téléchargement des MP3.
+/audio/:reciter/:file  https://cdn.islamic.network/quran/audio-surah/128/:reciter/:file  200
+/audio/*  https://cdn.islamic.network/quran/audio-surah/128/ar.yassenaljazairi/:splat  200
+/audio-h/*  https://cdn.islamic.network/quran/audio-surah/128/ar.saberabdulhakam/:splat  200
