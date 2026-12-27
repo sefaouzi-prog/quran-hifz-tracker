@@ -11,7 +11,7 @@ Application web gratuite (PWA) pour suivre la mémorisation et la révision du C
 
 ## Installation automatique (Windows)
 Sous Windows, un installateur fait tout à votre place : projet Firebase, base de données, publication sur Cloudflare Pages et création de la famille.
-1. Téléchargez `hifz-installateur-v2.2.3.zip` et décompressez-le entièrement dans un nouveau dossier.
+1. Téléchargez [`hifz-installateur-v2.2.3.zip`](https://quran-hifz-manuel.pages.dev/hifz-installateur-v2.2.3.zip) et décompressez-le entièrement dans un nouveau dossier.
 2. Double-cliquez sur `Installer-Hifz.bat` (il télécharge Node.js tout seul si besoin).
 3. Suivez la page qui s'ouvre : connexion Google, connexion Cloudflare, puis 3 clics dans l'administration.
 
@@ -137,7 +137,7 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 
 ## التثبيت التلقائي (Windows)
 على ويندوز يقوم المثبّت بكل شيء: مشروع Firebase وقاعدة البيانات والنشر على Cloudflare Pages وإنشاء العائلة.
-1. نزّل `hifz-installateur-v2.2.3.zip` وفكّ ضغطه كاملاً في مجلد جديد.
+1. نزّل [`hifz-installateur-v2.2.3.zip`](https://quran-hifz-manuel.pages.dev/hifz-installateur-v2.2.3.zip) وفكّ ضغطه كاملاً في مجلد جديد.
 2. انقر مرتين على `Installer-Hifz.bat` (ينزّل Node.js تلقائياً عند الحاجة).
 3. اتبع الصفحة التي تفتح: الدخول إلى Google ثم Cloudflare ثم ثلاث نقرات في الإدارة.
 
