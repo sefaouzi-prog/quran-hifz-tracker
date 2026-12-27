@@ -9,9 +9,18 @@ Application web gratuite (PWA) pour suivre la mémorisation et la révision du C
 - `firestore.rules` : règles de la base Firebase, à copier dans l'onglet *Rules*. Elles donnent à l'application ses droits habituels et au propriétaire (page `www/admin.html`) la gestion des familles.
 - `LICENSE` : licence PolyForm Noncommercial 1.0.0 (usage non commercial : personnel, familial, associatif, caritatif).
 
+## Installation automatique (Windows)
+Sous Windows, un installateur fait tout à votre place : projet Firebase, base de données, publication sur Cloudflare Pages et création de la famille.
+1. Téléchargez `hifz-installateur-v2.2.3.zip` et décompressez-le entièrement dans un nouveau dossier.
+2. Double-cliquez sur `Installer-Hifz.bat` (il télécharge Node.js tout seul si besoin).
+3. Suivez la page qui s'ouvre : connexion Google, connexion Cloudflare, puis 3 clics dans l'administration.
+
+L'application est téléchargée depuis la dernière release de ce dépôt (le zip du dossier `www`). Pour mettre à jour : publiez une nouvelle release, puis utilisez « Mettre à jour » dans l'installateur.
+Sans Windows, ou pour tout contrôler vous-même, suivez l'installation manuelle ci-dessous.
+
 ## Installation en bref
 1. **Télécharger** le zip dans **Releases** et le décompresser.
-2. **Cloudflare Pages** : *Create application → Continue to Pages → Direct Upload*, puis glisser le contenu de `www` et cliquer *Deploy*. Noter l'adresse `….pages.dev`.
+2. **Cloudflare Pages** : *Create application → Continue to Pages → Direct Upload*, puis glisser le dossier `www` et cliquer *Deploy*. Noter l'adresse `….pages.dev`.
 3. **Firebase** : créer un projet, puis une base **Firestore** (mode production). Coller `firestore.rules` dans *Règles* et cliquer *Publier*.
 4. **Firebase** : enregistrer une application Web et noter `apiKey` et `projectId`.
 5. **Firebase Authentication** : activer **Google**, puis ajouter l'adresse `….pages.dev` aux **domaines autorisés**.
@@ -37,7 +46,7 @@ Ordre des étapes : **Cloudflare → Firebase → administration → téléphone
 3. Sur l'écran « Select a method », cliquez de nouveau **Continue to Pages**, en bas.
 4. Choisissez **Direct Upload** (glisser-déposer). Ne liez pas le projet à GitHub.
 5. Donnez un nom au projet (par exemple `quran-hifz`) et cliquez **Create project**. L'adresse sera du type `quran-hifz-xyz.pages.dev` : **notez-la**.
-6. Glissez **le contenu du dossier `www`** (pas le dossier lui-même) dans la zone. `_worker.js` et `_routes.json` doivent être à la racine, car ils servent au téléchargement audio. L'avertissement « _routes.json is an experimental feature » est normal.
+6. Glissez **le dossier `www` lui-même** dans la zone. `_worker.js` et `_routes.json` doivent être à la racine, car ils servent au téléchargement audio. L'avertissement « _routes.json is an experimental feature » est normal.
 7. Cliquez **Deploy site**.
 8. Quand « Success! » s'affiche, ouvrez `https://…pages.dev` : l'application doit apparaître.
 
@@ -47,11 +56,11 @@ Ordre des étapes : **Cloudflare → Firebase → administration → téléphone
 3. **Google Analytics** : désactivez-le (inutile ici), puis cliquez **Créer un projet**.
 4. Quand « Votre projet Firebase est prêt » s'affiche, cliquez **Continuer**.
 5. Dans le menu de gauche : **Bases de données et stockage** (Databases) → **Firestore**.
-6. Cliquez **Créer une base de données** (Create database).
+6. Dans **Firestore**, cliquez **Créer une base de données** (Create database), puis choisissez l'édition **Standard** (Standard edition).
 7. Laissez l'ID `(default)` et choisissez l'emplacement **eur3 (Europe)**, ou le plus proche de vous. Ce choix est définitif. Cliquez **Suivant**.
 8. Laissez **Démarrer en mode de production**, cliquez **Suivant** puis **Créer**. L'écran « Sauvegardes planifiées » est facultatif.
 9. Une fois la base créée, ouvrez l'onglet **Règles** (Rules).
-10. Ouvrez `firestore.rules` avec un éditeur de texte et copiez tout son contenu. Dans l'éditeur Firebase, sélectionnez tout (Ctrl+A), collez, puis cliquez **Publier** (Publish).
+10. Dans le dossier décompressé, ouvrez `firestore.rules` (il est **à côté** du dossier `www`, pas dedans) avec un éditeur de texte et copiez tout son contenu. Dans l'onglet **Règles** de Firebase, dans l'éditeur, sélectionnez tout (Ctrl+A), collez, puis cliquez **Publier** (Publish).
 11. **Enregistrer une application Web** : roue dentée → **Paramètres du projet** → **Général** → « Vos applications », cliquez l'icône **`</>`** (Web).
 12. Donnez un pseudo (par exemple `hifz-web`), **ne cochez pas** Firebase Hosting, puis cliquez **Enregistrer l'application**.
 13. Dans le bloc `firebaseConfig`, notez seulement **`apiKey`** et **`projectId`**. Cliquez ensuite **Accéder à la console**.
@@ -84,7 +93,7 @@ Les identifiants Firebase ne sont jamais dans le code. Ils sont dans le lien de 
 Une mise à jour n'est jamais obligatoire. Quand une nouvelle version sort dans **Releases** :
 1. Téléchargez-la et décompressez-la.
 2. Dans Cloudflare, ouvrez votre projet → **Deployments** → **Create deployment**.
-3. Glissez de nouveau le contenu de `www`, en gardant `_worker.js` et `_routes.json`.
+3. Glissez de nouveau le dossier `www`, en gardant `_worker.js` et `_routes.json`.
 
 Les données Firebase ne sont pas touchées. Les téléphones se mettent à jour à l'ouverture suivante. Si une nouvelle version modifie `firestore.rules`, les notes de version le signalent : il faut alors republier les règles.
 
@@ -126,9 +135,18 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 - `firestore.rules` : قواعد قاعدة البيانات التي تنسخها إلى Firebase. تعطي البرنامج صلاحياته المعتادة، وتعطي المالك (صفحة `www/admin.html`) إدارة الأسر.
 - `LICENSE` : الترخيص.
 
+## التثبيت التلقائي (Windows)
+على ويندوز يقوم المثبّت بكل شيء: مشروع Firebase وقاعدة البيانات والنشر على Cloudflare Pages وإنشاء العائلة.
+1. نزّل `hifz-installateur-v2.2.3.zip` وفكّ ضغطه كاملاً في مجلد جديد.
+2. انقر مرتين على `Installer-Hifz.bat` (ينزّل Node.js تلقائياً عند الحاجة).
+3. اتبع الصفحة التي تفتح: الدخول إلى Google ثم Cloudflare ثم ثلاث نقرات في الإدارة.
+
+يُنزَّل البرنامج من آخر إصدار (Release) في هذا المستودع (ملف zip لمجلد `www`). للتحديث: انشر إصداراً جديداً ثم اختر «تحديث» في المثبّت.
+بدون ويندوز، أو للتحكم في كل شيء بنفسك، اتبع التثبيت اليدوي أدناه.
+
 ## ملخص التثبيت
 1. **نزّل** الملف من **Releases** وفُكّ ضغطه.
-2. **Cloudflare Pages**: Create application ← Continue to Pages ← Direct Upload، ثم اسحب محتويات `www` واضغط Deploy. دوّن العنوان `….pages.dev`.
+2. **Cloudflare Pages**: Create application ← Continue to Pages ← Direct Upload، ثم اسحب مجلد `www` واضغط Deploy. دوّن العنوان `….pages.dev`.
 3. **Firebase**: أنشئ مشروعاً وقاعدة **Firestore** (وضع الإنتاج)، والصق `firestore.rules` في Règles ثم Publier.
 4. **Firebase**: سجّل تطبيق ويب ودوّن `apiKey` و`projectId`.
 5. **Firebase Authentication**: فعّل **Google** وأضف `….pages.dev` إلى **النطاقات المصرّح بها**.
@@ -154,7 +172,7 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 3. في شاشة « Select a method » اضغط مرة أخرى **Continue to Pages** أسفل الصفحة.
 4. اختر **Direct Upload** (سحب وإفلات). لا تربطه بـ GitHub.
 5. اختر اسماً للمشروع (مثلاً `quran-hifz`) واضغط **Create project**. سيكون العنوان مثل `quran-hifz-xyz.pages.dev`: **دوّنه**.
-6. اسحب **محتويات المجلد `www`** (وليس المجلد نفسه) إلى المنطقة. يجب أن يكون `_worker.js` و`_routes.json` في الجذر (لتحميل الصوتيات). تحذير « _routes.json is an experimental feature » عادي.
+6. اسحب **مجلد `www` نفسه** إلى المنطقة. يجب أن يكون `_worker.js` و`_routes.json` في الجذر (لتحميل الصوتيات). تحذير « _routes.json is an experimental feature » عادي.
 7. اضغط **Deploy site**.
 8. عند ظهور « Success! » افتح `https://…pages.dev`: يجب أن يظهر البرنامج.
 
@@ -164,11 +182,11 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 3. **Google Analytics**: عطّله (غير مطلوب) ثم اضغط **Créer un projet**.
 4. عند ظهور « Votre projet Firebase est prêt » اضغط **Continuer**.
 5. من القائمة اليسرى: **Bases de données et stockage** (Databases) ← **Firestore**.
-6. اضغط **Créer une base de données** (Create database).
+6. في **Firestore** اضغط **Créer une base de données** (Create database) ثم اختر النسخة **Standard** (Standard edition).
 7. اترك المعرّف `(default)` واختر الموقع **eur3 (Europe)** أو الأقرب إليك. لا يمكن تغييره لاحقاً. اضغط **Suivant**.
 8. اترك **Démarrer en mode de production** واضغط **Suivant** ثم **Créer** (شاشة « Sauvegardes planifiées » اختيارية).
 9. بعد إنشاء القاعدة افتح تبويب **Règles** (Rules).
-10. افتح `firestore.rules` بمحرر نصوص وانسخ كامل محتواه. في محرر Firebase حدّد الكل (Ctrl+A) والصق، ثم اضغط **Publier** (Publish).
+10. في المجلد بعد فك الضغط افتح `firestore.rules` (هو **بجانب** مجلد `www` وليس بداخله) بمحرر نصوص وانسخ كامل محتواه. في تبويب **Règles** (القواعد) في Firebase، في المحرر حدّد الكل (Ctrl+A) والصق، ثم اضغط **Publier** (Publish).
 11. **تسجيل تطبيق ويب**: أيقونة الترس ← **Paramètres du projet** ← **Général** ← « Vos applications »، اضغط أيقونة **`</>`** (Web).
 12. اختر اسماً (مثلاً `hifz-web`) و**لا تحدّد** Firebase Hosting، ثم اضغط **Enregistrer l'application**.
 13. في الكتلة `firebaseConfig` دوّن قيمتين فقط: **`apiKey`** و**`projectId`**. ثم اضغط **Accéder à la console**.
@@ -196,7 +214,7 @@ Les quotas et prix peuvent changer : vérifiez les pages officielles.
 3. **آيفون (Safari فقط)**: افتح الرابط ← زر **مشاركة** ← **إضافة إلى الشاشة الرئيسية** ← **إضافة**.
 
 ## 5. التحديثات
-التحديث ليس إلزامياً. عند صدور نسخة جديدة في **Releases**: نزّلها وفُكّ ضغطها، ثم في Cloudflare افتح مشروعك ← **Deployments** ← **Create deployment** واسحب محتويات `www` من جديد (مع `_worker.js` و`_routes.json`). بيانات Firebase لا تتأثر، وتتحدّث الهواتف عند الفتح التالي. إذا تغيّر `firestore.rules` في نسخة جديدة فستذكره ملاحظات الإصدار، فأعد نشر القواعد.
+التحديث ليس إلزامياً. عند صدور نسخة جديدة في **Releases**: نزّلها وفُكّ ضغطها، ثم في Cloudflare افتح مشروعك ← **Deployments** ← **Create deployment** واسحب مجلد `www` من جديد (مع `_worker.js` و`_routes.json`). بيانات Firebase لا تتأثر، وتتحدّث الهواتف عند الفتح التالي. إذا تغيّر `firestore.rules` في نسخة جديدة فستذكره ملاحظات الإصدار، فأعد نشر القواعد.
 
 ## 6. مشاكل شائعة
 - **« auth/unauthorized-domain »** عند دخول Google: نطاق موقعك غير مضاف في Domaines autorisés (الخطوة 2.17). تحقق من الإملاء.
